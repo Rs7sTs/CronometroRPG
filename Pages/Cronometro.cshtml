@@ -1,0 +1,55 @@
+﻿@page
+@model CronometroRPG.Pages.CronometroModel
+@{
+    ViewData["Title"] = "Cronômetro RPG";
+}
+
+<div class="container text-center mt-5">
+    <h1 class="mb-4">Cronômetro RPG ⏱️</h1>
+
+    <div class="card p-4 mx-auto" style="max-width: 450px;">
+        <h3>Tempo de Treino</h3>
+        <p id="tempo" style="font-size: 3rem; font-family: monospace;">00:00</p>
+
+        <hr>
+
+        <div class="row">
+            <div class="col-6 border-end">
+                <h5>Level</h5>
+                <strong id="level" class="fs-2 text-warning">1</strong>
+            </div>
+            <div class="col-6">
+                <h5>XP</h5>
+                <p><span id="xp">0</span> / <span id="xpMax">100</span></p>
+            </div>
+        </div>
+
+        <div class="progress mt-3" style="height: 20px; background-color: #222;">
+            <div id="barraXP"
+                 class="progress-bar progress-bar-striped progress-bar-animated"
+                 role="progressbar"
+                 style="width: 0%"></div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2 justify-content-center">
+            <button class="btn btn-success px-4" onclick="iniciar()">Iniciar</button>
+            <button class="btn btn-danger px-4" onclick="parar()">Parar</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalLevelUp" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-warning" style="border: 2px solid;">
+            <div class="modal-body text-center p-5">
+                <h1 class="text-warning">SUBIU DE NÍVEL! ⚔️</h1>
+                <p class="fs-4">Você agora é Nível <span id="modalNovoLevel"></span></p>
+                <button type="button" class="btn btn-warning mt-3" data-bs-dismiss="modal">Continuar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/cronometro.js"></script>
+}

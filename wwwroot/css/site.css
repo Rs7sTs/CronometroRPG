@@ -1,0 +1,87 @@
+
+html {
+    position: relative;
+    min-height: 100%;
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+    
+    background: radial-gradient(circle at top, #1a1a2e 0%, #0d0d15 60%, #05050a 100%);
+    color: #ffffff;
+}
+
+
+.btn:focus, .form-control:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+.btn-primary {
+    background-color: #6f42c1;
+    border: none;
+}
+
+    .btn-primary:hover {
+        background-color: #5a32a3;
+    }
+
+
+.progress {
+    background-color: #1a1a1a !important;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #333;
+    height: 20px;
+}
+
+.progress-bar {
+    transition: width 0.3s ease-in-out;
+}
+
+#barraXP {
+    transition: width 0.5s ease, background-color 0.5s ease;
+}
+
+
+@keyframes brilhoLevel {
+    0% {
+        box-shadow: 0 0 5px gold;
+    }
+
+    50% {
+        box-shadow: 0 0 25px gold, 0 0 40px orange;
+    }
+
+    100% {
+        box-shadow: 0 0 5px gold;
+    }
+}
+
+.brilho {
+    animation: brilhoLevel 0.8s ease-in-out 3;
+}
+
+/* Card Principal */
+.card {
+    background: rgba(30, 30, 47, 0.9); /* Corrigido de 09 para 0.9 */
+    backdrop-filter: blur(10px);
+    border: 2px solid #444463;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0, 0.5);
+    color: white;
+    transition: transform 0.3s ease; /* Corrigido de 03s para 0.3s */
+}
+
+/* Cronômetro Digital */
+#tempo {
+    font-family: "Courier New", Courier, monospace;
+    color: #00ffcc;
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.5); /* Corrigido de 05 para 0.5 */
+}
